@@ -1,0 +1,9 @@
+From: Bob Müller <bob@example.com>
+To: Reader <reader@example.net>
+Subject: Über Café ÅÄÖ notes
+Message-ID: <utf8case@example.net>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Date: Fri, 22 May 2026 09:30:00 +0200
+
+Body token ПРИВЕТ and ΣΊΣΥΦΟΣ here.
