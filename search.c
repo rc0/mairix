@@ -780,13 +780,9 @@ static void get_flags_from_file(struct read_db *db, int idx, int *is_seen, int *
 
 static void string_tolower(char *str)
 {
-  char *p;
-  for (p=str; *p; p++) {
-    unsigned char c = *(unsigned char *)p;
-    if ((c >= 'A') && (c <= 'Z')) {
-      *p = c + ('a' - 'A');
-    }
-  }
+  /* Use the same UTF-8 aware folding as the indexer (in tok.c) so
+     query words and indexed tokens always fold identically. */
+  utf8_tolower_str(str);
 }
 
 typedef struct {
