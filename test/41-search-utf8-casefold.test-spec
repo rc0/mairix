@@ -1,0 +1,23 @@
+add_messages mh utf8case
+
+assert_dump utf8case
+
+search_messages utf8case s:über
+assert_match mh utf8case/1
+assert_no_more_matches
+
+search_messages utf8case s:åäö
+assert_match mh utf8case/1
+assert_no_more_matches
+
+search_messages utf8case f:müller
+assert_match mh utf8case/1
+assert_no_more_matches
+
+search_messages utf8case b:привет
+assert_match mh utf8case/1
+assert_no_more_matches
+
+search_messages utf8case b:σίσυφοσ
+assert_match mh utf8case/1
+assert_no_more_matches
