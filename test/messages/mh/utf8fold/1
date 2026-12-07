@@ -1,0 +1,10 @@
+From: Unicode Tester <unicode@example.net>
+To: Reader <reader@example.net>
+Subject: Café Menu du Jour
+Message-ID: <utf8fold-1@example.net>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Date: Sat, 23 May 2026 09:30:00 +0200
+
+Breakfast notes.

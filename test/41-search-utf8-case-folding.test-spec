@@ -1,0 +1,39 @@
+add_messages mh utf8fold
+
+assert_dump utf8fold
+
+search_messages utf8fold s:CAFÉ
+assert_match mh utf8fold/1
+assert_no_more_matches
+
+search_messages utf8fold s:café
+assert_match mh utf8fold/1
+assert_no_more_matches
+
+search_messages utf8fold s:CafÉ
+assert_match mh utf8fold/1
+assert_no_more_matches
+
+search_messages utf8fold s:привет
+assert_match mh utf8fold/2
+assert_no_more_matches
+
+search_messages utf8fold s:ПриВеТ
+assert_match mh utf8fold/2
+assert_no_more_matches
+
+search_messages utf8fold s:σίσυφοσ
+assert_match mh utf8fold/3
+assert_no_more_matches
+
+search_messages utf8fold s:Σίσυφος
+assert_match mh utf8fold/3
+assert_no_more_matches
+
+search_messages utf8fold s:kelvin
+assert_match mh utf8fold/4
+assert_no_more_matches
+
+search_messages utf8fold s:KELVIN
+assert_match mh utf8fold/4
+assert_no_more_matches
