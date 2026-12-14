@@ -17,3 +17,23 @@ assert_no_more_matches
 search_messages utf8 b:résumé
 assert_match mh utf8/1
 assert_no_more_matches
+
+search_messages utf8 s:CAFÉ
++assert_match mh utf8/1
++assert_no_more_matches
+
+search_messages utf8 b:RÉSUMÉ
++assert_match mh utf8/1
++assert_no_more_matches
+
+search_messages utf8 b:NAÏVE
++assert_match mh utf8/1
++assert_no_more_matches
+
+search_messages utf8 s:caf=
++assert_match mh utf8/1
++assert_no_more_matches
+
+search_messages utf8 b:rés~
++assert_match mh utf8/1
++assert_no_more_matches

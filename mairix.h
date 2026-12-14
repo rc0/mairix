@@ -428,4 +428,42 @@ void unlock_and_exit(int code);
 /* In mairix.c */
 void report_error(const char *str, const char *filename);
 
+
+static inline void utf8_tolower_inplace(char *str) {
+  unsigned char *p = (unsigned char *)str;
+  while (*p) {
+    if (*p >= 'A' && *p <= 'Z') {
+      *p = (unsigned char)(*p + ('a' - 'A'));
+      p++;
+    } else if (p[0] >= 0xC2 && p[0] <= 0xDF && (p[1] & 0xC0) == 0x80) {
+      unsigned int cp = ((unsigned int)(p[0] & 0x1F) << 6) | (unsigned int)(p[1] & 0x3F);
+      unsigned int lcp = cp;
+      if ((cp >= 0x00C0 && cp <= 0x00D6) || (cp >= 0x00D8 && cp <= 0x00DE)) {
+        lcp = cp + 0x20;
+      } else if (cp >= 0x0100 && cp <= 0x017E) {
+        if (cp == 0x0130) lcp = 0x0069;
+        else if (cp >= 0x0100 && cp <= 0x012E && (cp % 2 == 0)) lcp = cp + 1;
+        else if (cp >= 0x0132 && cp <= 0x0136 && (cp % 2 == 0)) lcp = cp + 1;
+        else if (cp >= 0x0139 && cp <= 0x0147 && (cp % 2 == 1)) lcp = cp + 1;
+        else if (cp >= 0x014A && cp <= 0x0176 && (cp % 2 == 0)) lcp = cp + 1;
+        else if (cp == 0x0178) lcp = 0x00FF;
+        else if (cp >= 0x0179 && cp <= 0x017D && (cp % 2 == 1)) lcp = cp + 1;
+      } else if (cp >= 0x0391 && cp <= 0x03AB && cp != 0x03A2) {
+        lcp = cp + 0x20;
+      } else if (cp >= 0x0410 && cp <= 0x042F) {
+        lcp = cp + 0x20;
+      } else if (cp == 0x0401) {
+        lcp = 0x0451;
+      }
+      if (lcp != cp) {
+        p[0] = (unsigned char)(0xC0 | (lcp >> 6));
+        p[1] = (unsigned char)(0x80 | (lcp & 0x3F));
+      }
+      p += 2;
+    } else {
+      p++;
+    }
+  }
+}
+
 #endif /* MAIRIX_H */
